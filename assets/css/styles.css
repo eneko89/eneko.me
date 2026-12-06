@@ -33,7 +33,7 @@ a:focus {
 
 body {
   margin: 0;
-  background-color: #f0f0f0;
+  background-color: #f9f9f9;
   overscroll-behavior: none;
 }
 
@@ -53,6 +53,8 @@ header {
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.6);
+  background-blend-mode: lighten;
 }
 
 header,
@@ -100,7 +102,7 @@ footer > div {
 
 header h1 {
   display: inline-block;
-  color: #2e828e;
+  color: #3294a3;
   font-family: 'Roboto Condensed', sans-serif;
   font-size: 55px;
   font-weight: 600;
@@ -118,7 +120,7 @@ header span.reveal-block {
   animation: reveal 1s;
   animation-timing-function: cubic-bezier(.65, .05, .36, 1);
   animation-delay: .4s;
-  background: #2e828e;
+  background: #3294a3;
   position: absolute;
   top: 0;
   left: 0;
@@ -228,7 +230,7 @@ footer {
 
 header a.scroll:hover,
 header a.scroll:focus {
-  color: #2e828e;
+  color: #3294a3;
 }
 
 header a.scroll:before {
@@ -241,13 +243,13 @@ header a.scroll:before {
   border: 2px solid #b7b7b7;
   border-radius: 12px;
   content: '';
-  background-color: #f0f0f0;
+  background-color: #f9f9f9;
   transition: border-color 300ms;
 }
 
 header a.scroll:hover:before,
 header a.scroll:focus-within:before {
-  border: 2px solid #2e828e;
+  border: 2px solid #3294a3;
 }
 
 header a.scroll:after {
@@ -269,7 +271,7 @@ header a.scroll:after {
 
 header a.scroll:hover:after,
 header a.scroll:focus-within:after  {
-  background: #2e828e;
+  background: #3294a3;
 }
 
 @keyframes scroll {
@@ -313,7 +315,7 @@ main .code .code-line:before {
 }
 
 main .code .code-line:hover:after {
-  background-color: #e8e8e8;
+  background-color: #f1f1f1;
   top: 0;
   width: 300%;
   left: -100%;
@@ -332,24 +334,24 @@ main .code .code-line .comment {
 }
 
 main .code .code-line .keyword {
-  color: #2e828e;
+  color: #3294a3;
 }
 
 main .code .code-line .string {
-  color: #719406;
+  color: #86b20c;
 }
 
 main .code .code-line .scope,
 main .code .code-line .operator {
-  color: #bb7132;
+  color: #d18b38;
 }
 
 main .code .code-line .number {
-  color: #622b79;
+  color: #7a339c;
 }
 
 main .code .code-line .identifier {
-  color: #2a4652;
+  color: #3a6576;
 }
 
 main .code .code-line .caret {
@@ -364,11 +366,11 @@ main .code .code-line .caret {
 }
 
 button {
-  color: #2e828e;
+  color: #3294a3;
   cursor: pointer;
   border-radius: 4px;
-  box-shadow: inset 0 0 0 2px #2e828e,
-              0 2px 2px rgba(55,126,136,.2);
+  box-shadow: inset 0 0 0 2px #3294a3,
+              0 2px 2px rgba(53,151,166,.2);
   background: transparent;
   padding: 20px 32px;
   position: relative;
@@ -392,7 +394,7 @@ button:hover {
 
 button:after {
   content: '';
-  background: #2e828e;
+  background: #3294a3;
   position: absolute;
   z-index: -1;
   transition: width 300ms;
@@ -405,8 +407,8 @@ button:after {
 
 button:focus {
   outline: none;
-  box-shadow: inset 0 0 0 2px #2e828e,
-              0 0 0 3px rgba(55, 126, 136, 0.3);
+  box-shadow: inset 0 0 0 2px #3294a3,
+              0 0 0 3px rgba(53, 151, 166, 0.3);
 }
 
 button:hover:after {
@@ -414,7 +416,7 @@ button:hover:after {
 }
 
 .code-line .string a {
-  color: #719406;
+  color: #86b20c;
   position: relative;
   text-decoration: none;
 }
@@ -445,13 +447,13 @@ button:hover:after {
 }
 
 .code-line .string a:after {
-  background: #719406;
+  background: #86b20c;
 }
 
 footer h1 {
   margin-top: 80px;
   margin-bottom: 25px;
-  color: #2e828e;
+  color: #3294a3;
   font-family: 'Roboto Condensed', sans-serif;
   font-size: 30px;
   font-weight: 400;
@@ -600,7 +602,7 @@ footer .contact-modal textarea {
 
 footer .contact-modal input.invalid,
 footer .contact-modal textarea.invalid {
-  border-color: #bb6464;
+  border-color: #d07272;
 }
 
 footer .contact-modal textarea {
@@ -625,7 +627,7 @@ footer .contact-modal .submission button {
 }
 
 footer .contact-modal .submission button.submitting {
-  box-shadow: 0 0 0 3px rgba(55, 126, 136, 0.3);
+  box-shadow: 0 0 0 3px rgba(53, 151, 166, 0.3);
 }
 
 footer .contact-modal .submission button.submitting:after {
@@ -658,7 +660,7 @@ footer .contact-modal .submission .notifications {
   text-align: center;
   font-size: 17px;
   letter-spacing: 0.5px;
-  background-color: #2e828e;
+  background-color: #3294a3;
   border-radius: 4px;
   color: #fff;
   transition: opacity 200ms, transform 200ms;
@@ -678,7 +680,7 @@ footer .contact-modal .submission .notifications.show {
 }
 
 footer .contact-modal .submission .notifications.error {
-  background-color: #bb6464;
+  background-color: #d05f5f;
 }
 
 footer .contact-modal .submission .notifications > div {
@@ -716,7 +718,7 @@ footer .made-by svg {
   height: 11px;
   position: relative;
   top: 1px;
-  fill: #d08080;
+  fill: #e48a8a;
 }
 
 footer .made-by a {
@@ -728,11 +730,11 @@ footer .made-by a:visited {
 }
 
 footer .made-by a:hover {
-  color: #2e828e;
+  color: #3294a3;
 }
 
 footer .made-by a:focus {
-  color: #2e828e;
+  color: #3294a3;
 }
 
 footer .made-by br {
