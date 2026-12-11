@@ -1,5 +1,5 @@
 /**
- * Copyright © 2020 Eneko Sanz <contact@eneko.me>
+ * Copyright © 2020–2026 Eneko Sanz <contact@eneko.me>
  * File distributed under the MIT license.
  */
 
