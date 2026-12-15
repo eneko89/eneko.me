@@ -10,7 +10,7 @@
   "scripts": {
     "start": "npm run build && node server.js",
     "dev": "npm run build && (npm run watch & npm run serve)",
-    "serve": "nodemon -r dotenv/config server.js -w server.js -x 'eslint server.js && node'",
+    "serve": "nodemon -r dotenv/config server.js -w server.js -w contact-limiter.js -x 'eslint server.js contact-limiter.js && node'",
     "eslint": "eslint 'assets/js/**/*.js'",
     "build:assets": "cpy '**' '!**/{*.css,*.js}' '../dist' --parents --cwd=assets",
     "build:js": "make-dir dist/js && npm run eslint && rollup assets/js/scripts.js -o dist/js/scripts.min.js -p terser",

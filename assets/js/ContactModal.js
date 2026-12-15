@@ -1,6 +1,8 @@
 /**
- * Copyright © 2020–2026 Eneko Sanz <contact@eneko.me>
- * File distributed under the MIT license.
+ * @file Contact form modal.
+ * @author Eneko Sanz <contact@eneko.me>
+ * @copyright 2020–2026 Eneko Sanz
+ * @license MIT
  */
 
 /**
@@ -21,6 +23,7 @@ export class ContactModal {
     this.emailError = query('.notifications .email-error')[0];
     this.emptyError = query('.notifications .empty-error')[0];
     this.unknownError = query('.notifications .unknown-error')[0];
+    this.rateLimitError = query('.notifications .rate-limit-error')[0];
     this.alreadySentError = query('.notifications .already-sent-error')[0];
     this.clickToStartOver = query('.notifications .already-sent-error > a')[0];
     this.successNotification = query('.notifications .success-notification')[0];
@@ -98,6 +101,7 @@ export class ContactModal {
    *  - alreadySentError
    *  - successNotification
    *  - unknownError
+   *  - rateLimitError
    */
 
   /**
@@ -116,6 +120,7 @@ export class ContactModal {
     this.emailError.classList.remove('show');
     this.emptyError.classList.remove('show');
     this.unknownError.classList.remove('show');
+    this.rateLimitError.classList.remove('show');
     this.alreadySentError.classList.remove('show');
     this.successNotification.classList.remove('show');
 
@@ -226,6 +231,8 @@ export class ContactModal {
         if (request.status === 200) {
           this.showNotification('successNotification');
           this.currentDataHash = this.getDataHash();
+        } else if (request.status === 429) {
+          this.showNotification('rateLimitError');
         } else {
           this.showNotification('unknownError');
         }

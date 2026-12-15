@@ -1,6 +1,8 @@
-/*!
- * Copyright © 2020–2026 Eneko Sanz <contact@eneko.me>
- * File distributed under the MIT license.
+/**
+ * @file Page behavior. Runs the intro, the scroll link, and the contact modal.
+ * @author Eneko Sanz <contact@eneko.me>
+ * @copyright 2020–2026 Eneko Sanz
+ * @license MIT
  */
 import { ContactModal } from './ContactModal';
 
