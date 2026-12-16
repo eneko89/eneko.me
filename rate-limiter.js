@@ -1,15 +1,19 @@
 /**
- * @file Send quotas, global and per IP. Counters live in memory and are not
- * shared, so a second instance multiplies every budget by the instance count.
+ * @file In-memory rate limiter, with global and per-IP quotas. Each
+ * createRateLimiter() call has its own counters.
  *
- * Per IP: at most one accepted send per 30 seconds, and 5 per sliding hour.
- * Globally: 20 per sliding hour and 50 per sliding day.
+ * Per IP: at most one accept per ipGapMs (default 30 seconds), and ipHourMax
+ * (default 5) per sliding hour. 
+ * 
+ * Globally: globalHourMax (default 20) accepts per sliding hour and globalDayMax
+ * (default 50) per sliding day.
+ * 
  * IPv6 is keyed by its /64, so a household that rotates addresses shares a
  * bucket. IPv4-mapped addresses (::ffff:a.b.c.d) use the IPv4 key.
- *
- * Only accepted sends are stored. Each attempt drops timestamps outside the
- * longest window that still applies, so a quiet process does not need a timer.
  * 
+ * A missing address (a non-string or `''`) is in the `'unknown'` bucket, and
+ * every such call shares that one per-IP quota.
+ *
  * @author Eneko Sanz <contact@eneko.me>
  * @copyright 2020–2026 Eneko Sanz
  * @license MIT
@@ -23,30 +27,55 @@ const GLOBAL_HOUR_MAX = 20;
 const GLOBAL_DAY_MAX = 50;
 
 /**
- * Builds the in-memory limiter. `now` replaces `Date.now` so a test can move
- * the clock; production calls this with no arguments.
+ * Builds an in-memory rate limiter.
+ * 
+ * The `now` option replaces `Date.now` so a test can move the clock.
+ * 
+ * The quota fields are optional and fall back to the defaults above.
+ * 
+ * The `ipGapMs` option has to be an hour or less; a longer gap throws an error.
  *
- * @param {{ now?: () => number }} [options]
+ * @param {{
+ *   now?: () => number,
+ *   ipGapMs?: number,
+ *   ipHourMax?: number,
+ *   globalHourMax?: number,
+ *   globalDayMax?: number
+ * }} [options]
  */
-export function createContactLimiter(options) {
-  const now = options && options.now ? options.now : Date.now;
+export function createRateLimiter(options) {
+  const {
+    now = Date.now,
+    ipGapMs = IP_GAP_MS,
+    ipHourMax = IP_HOUR_MAX,
+    globalHourMax = GLOBAL_HOUR_MAX,
+    globalDayMax = GLOBAL_DAY_MAX
+  } = options || {};
+
+  // Per-IP history is kept for one hour. A longer gap would outlive that list,
+  // so the hourly quota and the gap would disagree.
+  if (ipGapMs > HOUR_MS) {
+    throw new Error('ipGapMs cannot be longer than an hour.');
+  }
+
   /**
-   * Accepted sends for each client bucket, oldest first. The key comes from
+   * Accepts for each client bucket, oldest first. The key comes from
    * `clientKey`. Timestamps older than an hour are removed on the next attempt.
    * @type {Map<string, number[]>}
    */
-  const ipSends = new Map();
+  const ipAccepts = new Map();
+
   /**
-   * Every accepted send, oldest first. Timestamps older than a day are removed
-   * on the next attempt.
+   * Every accept, oldest first. Timestamps older than a day are removed on
+   * the next attempt.
    * @type {number[]}
    */
-  const globalSends = [];
+  const globalAccepts = [];
 
   return {
     /**
-     * Records a send when the quotas allow it. Call this immediately before
-     * the message is handed to SMTP: a later failure still consumes the slot.
+     * Records an accept when the quotas allow it. The slot is taken here
+     * before the caller does its work, so a later failure still counts.
      *
      * @param {string} ip
      * @returns {{ ok: true } | { ok: false, retryAfter: number }}
@@ -57,53 +86,53 @@ export function createContactLimiter(options) {
       // Drop history that can no longer affect a decision. Global timestamps
       // older than a day go. Per-client timestamps older than an hour go, and
       // a client with nothing left is removed. It runs on every attempt, so
-      // the limiter needs no timer.
-      dropOlderThan(globalSends, t - DAY_MS);
-      for (const [key, stamps] of ipSends) {
+      // we do not need a timer.
+      dropOlderThan(globalAccepts, t - DAY_MS);
+      for (const [key, stamps] of ipAccepts) {
         dropOlderThan(stamps, t - HOUR_MS);
-        if (stamps.length === 0) ipSends.delete(key);
+        if (stamps.length === 0) ipAccepts.delete(key);
       }
 
       // For each quota that is already full, note how long until its oldest
       // timestamp ages out.
       const waits = [];
 
-      // GLOBAL_DAY_MAX per day, all clients. The list above is already just
+      // globalDayMax per day, all clients. The list above is already just
       // the last day.
-      if (globalSends.length >= GLOBAL_DAY_MAX) {
-        waits.push(globalSends[0] + DAY_MS - t);
+      if (globalAccepts.length >= globalDayMax) {
+        waits.push(globalAccepts[0] + DAY_MS - t);
       }
 
-      // GLOBAL_HOUR_MAX per hour, all clients. Count timestamps newer than
+      // globalHourMax per hour, all clients. Count timestamps newer than
       // one hour ago.
       let hourCount = 0;
       let oldestThisHour;
-      for (let i = 0; i < globalSends.length; i++) {
-        if (globalSends[i] > t - HOUR_MS) {
-          if (oldestThisHour === undefined) oldestThisHour = globalSends[i];
+      for (let i = 0; i < globalAccepts.length; i++) {
+        if (globalAccepts[i] > t - HOUR_MS) {
+          if (oldestThisHour === undefined) oldestThisHour = globalAccepts[i];
           hourCount++;
         }
       }
-      if (hourCount >= GLOBAL_HOUR_MAX) {
+      if (hourCount >= globalHourMax) {
         waits.push(oldestThisHour + HOUR_MS - t);
       }
 
       const key = clientKey(ip);
-      const stamps = ipSends.get(key) || [];
+      const stamps = ipAccepts.get(key) || [];
 
-      // Check if the client has sent within the last IP_GAP_MS.
-      if (stamps.length > 0 && t - stamps[stamps.length - 1] < IP_GAP_MS) {
-        waits.push(IP_GAP_MS - (t - stamps[stamps.length - 1]));
+      // Check if the client has been accepted within the last ipGapMs.
+      if (stamps.length > 0 && t - stamps[stamps.length - 1] < ipGapMs) {
+        waits.push(ipGapMs - (t - stamps[stamps.length - 1]));
       }
 
-      // Check if the client has sent more than IP_HOUR_MAX times in the last
-      // hour (the list was trimmed to the last hour above).
-      if (stamps.length >= IP_HOUR_MAX) {
+      // ipHourMax per hour for this client. The list was trimmed to the last
+      // hour above.
+      if (stamps.length >= ipHourMax) {
         waits.push(stamps[0] + HOUR_MS - t);
       }
 
       // The longest wait is the one that matters: every full quota has to clear
-      // before the next send is allowed. Round up to seconds, and at least 1.
+      // before the next accept is allowed. Round up to seconds, and at least 1.
       if (waits.length > 0) {
         const waitMs = Math.max.apply(null, waits);
         return { ok: false, retryAfter: Math.max(1, Math.ceil(waitMs / 1000)) };
@@ -111,8 +140,8 @@ export function createContactLimiter(options) {
 
       // Every quota has room.
       stamps.push(t);
-      ipSends.set(key, stamps);
-      globalSends.push(t);
+      ipAccepts.set(key, stamps);
+      globalAccepts.push(t);
       return { ok: true };
     }
   };
@@ -143,7 +172,8 @@ function dropOlderThan(stamps, cutoff) {
  * the last four are a host id that one household rotates. Only the first four
  * are kept, so those rotating addresses share one bucket.
  *
- * A missing address is `'unknown'`.
+ * A missing address (a non-string or `''`) is `'unknown'`. Every such call
+ * shares that one bucket, so one per-IP quota for them.
  *
  * @param {string} ip
  * @returns {string}

@@ -11,7 +11,7 @@ import nodemailer from 'nodemailer';
 import morgan from 'morgan';
 import bodyParser from 'body-parser';
 import compression from 'compression';
-import { createContactLimiter } from './contact-limiter.js';
+import { createRateLimiter } from './rate-limiter.js';
 
 // Nodemailer's Gmail transporter with OAuth2 authentication to send mails
 // on behalf of <contact@eneko.me> (Google Apps account with custom domain).
@@ -33,12 +33,6 @@ const app = express();
 // Sets server port.
 app.set('port', process.env.PORT || 3000);
 
-// One proxy sits in front of this process (the router from the Procfile host).
-// req.ip is then the client. This port has to be unreachable any other way:
-// a direct client could set X-Forwarded-For and pick a fresh per-IP bucket.
-// The global send cap does not depend on that header.
-app.set('trust proxy', 1);
-
 // Use gzip compression.
 app.use(compression());
 
@@ -53,9 +47,12 @@ if (app.get('env') === 'development') {
 // 64kb covers a max-length message; the field caps below are the real limit.
 app.use(bodyParser.json({ limit: '64kb' }));
 
-// Send quotas for /contact endpoint, global and per IP. See contact-limiter.js.
-const contactLimiter = createContactLimiter();
+// Rate limiter for the /contact endpoint. We are using the defaults from
+// rate-limiter.js here, so: globalHourMax = 20, globalDayMax = 50, ipHourMax = 5
+// and ipGapMs = 30 * 1000 milliseconds.
+const contactLimiter = createRateLimiter();
 
+// Field caps for the /contact endpoint.
 const NAME_MAX = 200;
 const EMAIL_MAX = 254;
 const TEXT_MAX = 5000;
@@ -98,7 +95,9 @@ app.post('/contact', function(req, res) {
     return;
   }
 
-  const decision = contactLimiter.tryAccept(req.ip);
+  // Fly Proxy sets Fly-Client-IP to the address it accepted and overwrites any
+  // value the client sent. A missing header shares the 'unknown' bucket.
+  const decision = contactLimiter.tryAccept(req.get('fly-client-ip'));
   if (!decision.ok) {
     res.set('Retry-After', String(decision.retryAfter));
     res.status(429).send({ error: 'Too many messages.' });
