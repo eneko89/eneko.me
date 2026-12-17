@@ -429,11 +429,14 @@
             <form>
               <div class="contact-info">
                 <span>Hello, my name is</span>
-                <input name="name" type="text" placeholder="your name" class="name-input">
+                <input name="name" type="text" maxlength="200" placeholder="your name" class="name-input">
                 <span>and my <span class="nowrap">e-mail</span> is</span>
-                <input name="email" type="text" placeholder="your e-mail" class="email-input">
+                <input name="email" type="text" maxlength="254" placeholder="your e-mail" class="email-input">
               </div>
-              <textarea class="message" placeholder="I wanted to write to you about..."></textarea>
+              <div class="message-field">
+                <textarea class="message" maxlength="5000" placeholder="I wanted to write to you about..."></textarea>
+                <div class="message-count">0 / 5000</div>
+              </div>
               <div class="submission">
                 <button>
                   <span class="show">Submit</span>

@@ -598,25 +598,92 @@ footer .contact-modal textarea:focus {
 }
 
 footer .contact-modal input,
-footer .contact-modal textarea {
+footer .contact-modal textarea,
+footer .contact-modal .message-field {
   transition: border-color 200ms;
 }
 
 footer .contact-modal input.invalid,
-footer .contact-modal textarea.invalid {
+footer .contact-modal .message-field:has(textarea.invalid) {
   border-color: #d07272;
+}
+
+footer .contact-modal .message-field {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 20px 0;
+  border: 2px solid #3c3c3c;
+  border-radius: 4px;
 }
 
 footer .contact-modal textarea {
   font-family: 'Roboto', sans-serif;
-  margin: 20px 0px 20px;
+  margin: 0;
   background: transparent;
-  border: 2px solid #3c3c3c;
-  border-radius: 4px;
-  padding: 6px;
+  border: none;
+  border-radius: 0;
+  padding: 6px 8px 2px;
   width: 100%;
   color: #3c3c3c;
   flex: 1;
+  resize: none;
+}
+
+footer .contact-modal .message-count {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 9em;
+  height: 3.2em;
+  padding: 0 0.6em 0.35em 0;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: rgba(60, 60, 60, 0.55);
+  pointer-events: none;
+  background: #f0f0f0;
+  -webkit-mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      #000 76%,
+      rgba(0, 0, 0, 0.8) 86%,
+      rgba(0, 0, 0, 0.32) 94%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to top,
+      #000 0%,
+      #000 44%,
+      rgba(0, 0, 0, 0.78) 62%,
+      rgba(0, 0, 0, 0.28) 82%,
+      transparent 100%
+    );
+  -webkit-mask-composite: intersect;
+  mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      #000 76%,
+      rgba(0, 0, 0, 0.8) 86%,
+      rgba(0, 0, 0, 0.32) 94%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to top,
+      #000 0%,
+      #000 44%,
+      rgba(0, 0, 0, 0.78) 62%,
+      rgba(0, 0, 0, 0.28) 82%,
+      transparent 100%
+    );
+  mask-composite: intersect;
 }
 
 footer .contact-modal .submission {
@@ -1004,8 +1071,12 @@ footer .made-by br {
     width: 58vw;
   }
 
-  footer .contact-modal textarea {
-    margin: 4vw 0 4vw;
+  footer .contact-modal .message-field {
+    margin: 4vw 0;
+  }
+
+  footer .contact-modal .message-count {
+    font-size: 3.6vw;
   }
 
   footer .contact-modal .submission {
@@ -1122,8 +1193,11 @@ footer .made-by br {
     padding: 0 3.24vh;
   }
 
+  footer .contact-modal .message-field {
+    margin: 3.24vh 0;
+  }
+
   footer .contact-modal textarea {
-    margin: 3.24vh 0 3.24vh;
     line-height: 1.2;
   }
 

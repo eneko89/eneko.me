@@ -30,6 +30,7 @@ export class ContactModal {
     this.nameInput = query('.contact-modal input.name-input')[0];
     this.emailInput = query('.contact-modal input.email-input')[0];
     this.textInput = query('.contact-modal textarea')[0];
+    this.messageCount = query('.contact-modal .message-count')[0];
     this.inputs = [this.nameInput, this.emailInput, this.textInput];
     this.submitButton = query('.submission button')[0];
     this.submitButtonSpinner = query('.submission button svg')[0];
@@ -45,7 +46,9 @@ export class ContactModal {
     this.closeIcon.addEventListener('click', event => this.close(event));
     this.submitButton.addEventListener('click', event => this.submit(event));
     this.clickToStartOver.addEventListener('click', event => this.reset(event));
+    this.textInput.addEventListener('input', () => this.updateMessageCount());
     window.addEventListener('keydown', event => this.close(event));
+    this.updateMessageCount();
   }
 
   /**
@@ -79,8 +82,17 @@ export class ContactModal {
    */
   reset(event) {
     this.inputs.forEach(input => input.value = '');
+    this.updateMessageCount();
     this.dismissNotifications();
     event.preventDefault();
+  }
+
+  /**
+   * Shows how many characters the message has used of its maxlength.
+   */
+  updateMessageCount() {
+    const count = this.textInput.value.length;
+    this.messageCount.textContent = count + ' / ' + this.textInput.maxLength;
   }
 
   /**
