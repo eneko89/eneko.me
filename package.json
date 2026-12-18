@@ -35,6 +35,7 @@
     "rollup-plugin-terser": "~7.0.2"
   },
   "devDependencies": {
+    "@flydotio/dockerfile": "^0.7.16",
     "dotenv": "~9.0.2",
     "nodemon": "~2.0.7",
     "onchange": "~7.1.0"
