@@ -208,7 +208,6 @@ export class ContactModal {
    */
   getDataHash() {
     const data = this.inputs.reduce((acc, cur) => acc + cur.value.trim(), '');
-    console.log('data: ', data);
     let hash = 0, i, chr;
     for (i = 0; i < data.length; i++) {
       chr = data.charCodeAt(i);
