@@ -10,6 +10,16 @@ import { ContactModal } from './ContactModal';
 const mainElement = document.getElementsByTagName('main')[0];
 const scrollToAnchor = document.getElementsByClassName('scroll')[0];
 const getInTouchButton = document.querySelectorAll('.get-in-touch > button')[0];
+const cvDownloadLinks = document.querySelectorAll('a.cv-download');
+const fingerprintedCvLink = document.querySelector('.availability-cv');
+
+// The build fingerprints asset URLs, but only rewrites the first match in HTML.
+// TODO: Fix the fingerprinting library.
+if (fingerprintedCvLink) {
+  cvDownloadLinks.forEach(link => {
+    link.href = fingerprintedCvLink.getAttribute('href');
+  });
+}
 
 // Avoids scroll restoration on page reload
 if(history && history.scrollRestoration) {
@@ -21,7 +31,7 @@ if(history && history.scrollRestoration) {
 var backgroundImg = new Image();
 backgroundImg.onload = () => {
   document.body.classList.remove('no-animate');
-  window.setTimeout(() => document.body.classList.remove('no-scroll'), 2400);
+  window.setTimeout(() => document.body.classList.remove('no-scroll'), 3800);
 };
 backgroundImg.src = 'img/bg.jpg';
 

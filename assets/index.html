@@ -26,6 +26,15 @@
   <body class="no-animate no-scroll">
     <header>
       <div>
+        <p class="availability">
+          <span class="availability-status">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Open to work right now
+          </span>
+          <a class="availability-cv cv-download" href="Eneko-Sanz-CV.pdf" download="Eneko-Sanz-CV.pdf">
+            Download CV
+          </a>
+        </p>
         <h1>
           <span>
             <span class="reveal-text">Hi, my name is &lt;Eneko/&gt;</span>
@@ -203,194 +212,197 @@
             <span class="dot">··</span><span class="comment">// I love new challenges! :)</span>
           </div>
           <div data-line-num="04" class="code-line">
-            <span class="dot">··</span><span class="keyword">constructor</span>() {
+            <span class="dot">··</span><span class="comment">// Open to work right now, <a class="cv-download" href="Eneko-Sanz-CV.pdf" download="Eneko-Sanz-CV.pdf">download CV</a></span>
           </div>
           <div data-line-num="05" class="code-line">
-            <span class="dot">····</span><span class="scope">this</span>.<span class="property">name</span> <span class="operator">=</span> <span class="string">'Eneko Sanz'</span>;
+            <span class="dot">··</span><span class="keyword">constructor</span>() {
           </div>
           <div data-line-num="06" class="code-line">
-            <span class="dot">····</span><span class="scope">this</span>.<span class="property">birthDate</span> <span class="operator">=</span> <span class="number">618488987</span>;
+            <span class="dot">····</span><span class="scope">this</span>.<span class="property">name</span> <span class="operator">=</span> <span class="string">'Eneko Sanz'</span>;
           </div>
           <div data-line-num="07" class="code-line">
-            <span class="dot">····</span><span class="scope">this</span>.<span class="property">location</span> <span class="operator">=</span> <span class="string">'Barcelona'</span>;
+            <span class="dot">····</span><span class="scope">this</span>.<span class="property">birthDate</span> <span class="operator">=</span> <span class="number">618488987</span>;
           </div>
           <div data-line-num="08" class="code-line">
-            <span class="dot">····</span><span class="scope">this</span>.<span class="property">email</span> <span class="operator">=</span> <span class="string">'<a href="mailto:contact@eneko.me">contact@eneko.me</a>'</span>;
+            <span class="dot">····</span><span class="scope">this</span>.<span class="property">location</span> <span class="operator">=</span> <span class="string">'Barcelona'</span>;
           </div>
           <div data-line-num="09" class="code-line">
+            <span class="dot">····</span><span class="scope">this</span>.<span class="property">email</span> <span class="operator">=</span> <span class="string">'<a href="mailto:contact@eneko.me">contact@eneko.me</a>'</span>;
+          </div>
+          <div data-line-num="10" class="code-line">
             <span class="dot">··</span>}
           </div>
-          <div data-line-num="10" class="code-line"><br></div>
-          <div data-line-num="11" class="code-line">
+          <div data-line-num="11" class="code-line"><br></div>
+          <div data-line-num="12" class="code-line">
             <span class="dot">··</span><span class="identifier">workExperience</span>() {
           </div>
-          <div data-line-num="12" class="code-line">
-            <span class="dot">····</span><span class="keyword">return</span> [
-          </div>
           <div data-line-num="13" class="code-line">
-            <span class="dot">······</span>{ <span class="string">'2016-2026'</span>:
+            <span class="dot">····</span><span class="keyword">return</span> [
           </div>
           <div data-line-num="14" class="code-line">
-            <span class="dot">········</span><span class="string">'Front-end dev at <a href="https://www.whitespectre.com" target="_blank" rel="noopener noreferrer">Whitespectre</a>'</span> },
+            <span class="dot">······</span>{ <span class="string">'2016-2026'</span>:
           </div>
           <div data-line-num="15" class="code-line">
-            <span class="dot">······</span>{ <span class="string">'2015-2016'</span>:
+            <span class="dot">········</span><span class="string">'Front-end dev at <a href="https://www.whitespectre.com" target="_blank" rel="noopener noreferrer">Whitespectre</a>'</span> },
           </div>
           <div data-line-num="16" class="code-line">
-            <span class="dot">········</span><span class="string">'Full stack dev at <a href="http://smartsea.io" target="_blank" rel="noopener noreferrer">SmartSea</a>'</span> },
+            <span class="dot">······</span>{ <span class="string">'2015-2016'</span>:
           </div>
           <div data-line-num="17" class="code-line">
-            <span class="dot">······</span>{ <span class="string">'2014-2015'</span>:
+            <span class="dot">········</span><span class="string">'Full stack dev at <a href="http://smartsea.io" target="_blank" rel="noopener noreferrer">SmartSea</a>'</span> },
           </div>
           <div data-line-num="18" class="code-line">
-            <span class="dot">········</span><span class="string">'IT Auditor at <a href="https://www.pwc.es" target="_blank" rel="noopener noreferrer">PwC Spain</a>'</span> }
+            <span class="dot">······</span>{ <span class="string">'2014-2015'</span>:
           </div>
           <div data-line-num="19" class="code-line">
-            <span class="dot">······</span>{ <span class="string">'2011-2013'</span>:
+            <span class="dot">········</span><span class="string">'IT Auditor at <a href="https://www.pwc.es" target="_blank" rel="noopener noreferrer">PwC Spain</a>'</span> }
           </div>
           <div data-line-num="20" class="code-line">
-            <span class="dot">········</span><span class="string">'R&D intern at <a href="https://www.deusto.es" target="_blank" rel="noopener noreferrer">Univ. of Deusto</a>'</span> },
-          </div>
-          <div data-line-num="21" class="code-line">
-            <span class="dot">····</span>];
-          </div>
-          <div data-line-num="22" class="code-line">
-            <span class="dot">··</span>}
-          </div>
-          <div data-line-num="23" class="code-line"><br></div>
-          <div data-line-num="24" class="code-line">
-            <span class="dot">··</span><span class="identifier">articles</span>() {
-          </div>
-          <div data-line-num="25" class="code-line">
-            <span class="dot">····</span><span class="keyword">return</span> [
-          </div>
-          <div data-line-num="26" class="code-line">
-            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/react-code-sharing-for-react-native-mobile-app-development" target="_blank" rel="noopener noreferrer">Smart Code Sharing for </a>'</span> <span class="operator">+</span>
-          </div>
-          <div data-line-num="27" class="code-line">
-            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/react-code-sharing-for-react-native-mobile-app-development" target="_blank" rel="noopener noreferrer">Streamlined React Development</a>'</span>,
-          </div>
-          <div data-line-num="28" class="code-line">
-            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/skeleton-screens-for-a-better-loading-experience-in-react" target="_blank" rel="noopener noreferrer">Skeleton Screens for </a>'</span> <span class="operator">+</span>
-          </div>
-          <div data-line-num="29" class="code-line">
-            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/skeleton-screens-for-a-better-loading-experience-in-react" target="_blank" rel="noopener noreferrer">Better Loading in React</a>'</span>,
-          </div>
-          <div data-line-num="30" class="code-line">
-            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/a-day-in-the-life-of-eneko-senior-react-engineer" target="_blank" rel="noopener noreferrer">A Day in the Life of Eneko, </a>'</span> <span class="operator">+</span>
-          </div>
-          <div data-line-num="31" class="code-line">
-            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/a-day-in-the-life-of-eneko-senior-react-engineer" target="_blank" rel="noopener noreferrer">Senior React Engineer</a>'</span>,
-          </div>
-          <div data-line-num="32" class="code-line">
-            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/frontend-development-2022-highlights-2023-trend-predictions" target="_blank" rel="noopener noreferrer">Frontend Updates: 2022 Highlights </a>'</span> <span class="operator">+</span>
-          </div>
-          <div data-line-num="33" class="code-line">
-            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/frontend-development-2022-highlights-2023-trend-predictions" target="_blank" rel="noopener noreferrer">and Some Trends to Watch in 2023</a>'</span>,
-          </div>
-          <div data-line-num="34" class="code-line">
-            <span class="dot">····</span>];
-          </div>
-          <div data-line-num="35" class="code-line">
-            <span class="dot">··</span>}
-          </div>
-          <div data-line-num="36" class="code-line"><br></div>
-          <div data-line-num="37" class="code-line">
-            <span class="dot">··</span><span class="identifier">education</span>() {
-          </div>
-          <div data-line-num="38" class="code-line">
-            <span class="dot">····</span><span class="keyword">return</span> [
-          </div>
-          <div data-line-num="39" class="code-line">
             <span class="dot">······</span>{ <span class="string">'2011-2013'</span>:
           </div>
-          <div data-line-num="40" class="code-line">
-            <span class="dot">········</span><span class="string">'MD on Software Development'</span> },
+          <div data-line-num="21" class="code-line">
+            <span class="dot">········</span><span class="string">'R&D intern at <a href="https://www.deusto.es" target="_blank" rel="noopener noreferrer">Univ. of Deusto</a>'</span> },
           </div>
-          <div data-line-num="41" class="code-line">
-            <span class="dot">······</span>{ <span class="string">'2007-2011'</span>:
-          </div>
-          <div data-line-num="42" class="code-line">
-            <span class="dot">········</span><span class="string">'ED on Computer Science'</span> },
-          </div>
-          <div data-line-num="43" class="code-line">
-            <span class="dot">······</span>{ <span class="string">'2005-2007'</span>:
-          </div>
-          <div data-line-num="44" class="code-line">
-            <span class="dot">········</span><span class="string"> 'Sec. education in IES Mungia'</span> }
-          </div>
-          <div data-line-num="45" class="code-line">
+          <div data-line-num="22" class="code-line">
             <span class="dot">····</span>];
           </div>
-          <div data-line-num="46" class="code-line">
+          <div data-line-num="23" class="code-line">
             <span class="dot">··</span>}
           </div>
-          <div data-line-num="47" class="code-line"><br></div>
-          <div data-line-num="48" class="code-line">
-            <span class="dot">··</span><span class="comment">// My skillset is continuously expanding!</span>
+          <div data-line-num="24" class="code-line"><br></div>
+          <div data-line-num="25" class="code-line">
+            <span class="dot">··</span><span class="identifier">articles</span>() {
           </div>
-          <div data-line-num="49" class="code-line">
-            <span class="dot">··</span><span class="identifier">skills</span>() {
-          </div>
-          <div data-line-num="50" class="code-line">
+          <div data-line-num="26" class="code-line">
             <span class="dot">····</span><span class="keyword">return</span> [
           </div>
-          <div data-line-num="51" class="code-line">
-            <span class="dot">······</span><span class="string">'TypeScript'</span>, <span class="string">'JavaScript'</span>, <span class="string">'Node.js'</span>,
+          <div data-line-num="27" class="code-line">
+            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/react-code-sharing-for-react-native-mobile-app-development" target="_blank" rel="noopener noreferrer">Smart Code Sharing for </a>'</span> <span class="operator">+</span>
           </div>
-          <div data-line-num="52" class="code-line">
-            <span class="dot">······</span><span class="string">'Fastify'</span>, <span class="string">'Express'</span>, <span class="string">'GraphQL'</span>,
+          <div data-line-num="28" class="code-line">
+            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/react-code-sharing-for-react-native-mobile-app-development" target="_blank" rel="noopener noreferrer">Streamlined React Development</a>'</span>,
           </div>
-          <div data-line-num="53" class="code-line">
-            <span class="dot">······</span><span class="string">'REST APIs'</span>, <span class="string">'React'</span>, <span class="string">'React Native'</span>,
+          <div data-line-num="29" class="code-line">
+            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/skeleton-screens-for-a-better-loading-experience-in-react" target="_blank" rel="noopener noreferrer">Skeleton Screens for </a>'</span> <span class="operator">+</span>
           </div>
-          <div data-line-num="54" class="code-line">
-            <span class="dot">······</span><span class="string">'Next.js'</span>, <span class="string">'PostgreSQL'</span>, <span class="string">'MongoDB'</span>,
+          <div data-line-num="30" class="code-line">
+            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/skeleton-screens-for-a-better-loading-experience-in-react" target="_blank" rel="noopener noreferrer">Better Loading in React</a>'</span>,
           </div>
-          <div data-line-num="55" class="code-line">
-            <span class="dot">······</span><span class="string">'Sequelize'</span>, <span class="string">'Drizzle'</span>, <span class="string">'Redis'</span>,
+          <div data-line-num="31" class="code-line">
+            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/a-day-in-the-life-of-eneko-senior-react-engineer" target="_blank" rel="noopener noreferrer">A Day in the Life of Eneko, </a>'</span> <span class="operator">+</span>
           </div>
-          <div data-line-num="56" class="code-line">
-            <span class="dot">······</span><span class="string">'AWS (CDK, ECS, Lambda, Cognito, S3)'</span>,
+          <div data-line-num="32" class="code-line">
+            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/a-day-in-the-life-of-eneko-senior-react-engineer" target="_blank" rel="noopener noreferrer">Senior React Engineer</a>'</span>,
           </div>
-          <div data-line-num="57" class="code-line">
-            <span class="dot">······</span><span class="string">'UI/UX Design'</span>, <span class="string">'Tailwind'</span>, <span class="string">'Git'</span>,
+          <div data-line-num="33" class="code-line">
+            <span class="dot">······</span><span class="string">'<a href="https://www.whitespectre.com/ideas/frontend-development-2022-highlights-2023-trend-predictions" target="_blank" rel="noopener noreferrer">Frontend Updates: 2022 Highlights </a>'</span> <span class="operator">+</span>
           </div>
-          <div data-line-num="58" class="code-line">
-            <span class="dot">······</span><span class="string">'Responsive Web Design'</span>, <span class="string">'Bootstrap'</span>,
+          <div data-line-num="34" class="code-line">
+            <span class="dot">········</span><span class="string">'<a href="https://www.whitespectre.com/ideas/frontend-development-2022-highlights-2023-trend-predictions" target="_blank" rel="noopener noreferrer">and Some Trends to Watch in 2023</a>'</span>,
           </div>
-          <div data-line-num="59" class="code-line">
-            <span class="dot">······</span><span class="string">'Monorepos'</span>, <span class="string">'Docker'</span>, <span class="string">'CI/CD'</span>,
-          </div>
-          <div data-line-num="60" class="code-line">
-            <span class="dot">······</span><span class="string">'GitHub Actions'</span>, <span class="string">'Vite'</span>, <span class="string">'SSH'</span>,
-          </div>
-          <div data-line-num="61" class="code-line">
-            <span class="dot">······</span><span class="string">'Webpack'</span>, <span class="string">'Rollup'</span>, <span class="string">'RegExp'</span>,
-          </div>
-          <div data-line-num="62" class="code-line">
-            <span class="dot">······</span><span class="string">'AI-Assisted Software Engineering'</span>,
-          </div>
-          <div data-line-num="63" class="code-line">
-            <span class="dot">······</span><span class="string">'React Testing Library'</span>, <span class="string">'SEO'</span>,
-          </div>
-          <div data-line-num="64" class="code-line">
-            <span class="dot">······</span><span class="string">'WebSockets'</span>, <span class="string">'Agile Development'</span>,
-          </div>
-          <div data-line-num="65" class="code-line">
-            <span class="dot">······</span><span class="string">'Software Architecture'</span>, <span class="string">'ARIA/WCAG'</span>,
-          </div>
-          <div data-line-num="66" class="code-line">
-            <span class="dot">······</span><span class="string">'Technical Leadership'</span>, <span class="string">'Mentoring'</span>, <span class="caret">|</span>
-          </div>
-          <div data-line-num="67" class="code-line">
+          <div data-line-num="35" class="code-line">
             <span class="dot">····</span>];
           </div>
-          <div data-line-num="68" class="code-line">
+          <div data-line-num="36" class="code-line">
             <span class="dot">··</span>}
           </div>
-          <div data-line-num="69" class="code-line"><br></div>
-          <div data-line-num="70" class="code-line">}</div>
+          <div data-line-num="37" class="code-line"><br></div>
+          <div data-line-num="38" class="code-line">
+            <span class="dot">··</span><span class="identifier">education</span>() {
+          </div>
+          <div data-line-num="39" class="code-line">
+            <span class="dot">····</span><span class="keyword">return</span> [
+          </div>
+          <div data-line-num="40" class="code-line">
+            <span class="dot">······</span>{ <span class="string">'2011-2013'</span>:
+          </div>
+          <div data-line-num="41" class="code-line">
+            <span class="dot">········</span><span class="string">'MD on Software Development'</span> },
+          </div>
+          <div data-line-num="42" class="code-line">
+            <span class="dot">······</span>{ <span class="string">'2007-2011'</span>:
+          </div>
+          <div data-line-num="43" class="code-line">
+            <span class="dot">········</span><span class="string">'ED on Computer Science'</span> },
+          </div>
+          <div data-line-num="44" class="code-line">
+            <span class="dot">······</span>{ <span class="string">'2005-2007'</span>:
+          </div>
+          <div data-line-num="45" class="code-line">
+            <span class="dot">········</span><span class="string"> 'Sec. education in IES Mungia'</span> }
+          </div>
+          <div data-line-num="46" class="code-line">
+            <span class="dot">····</span>];
+          </div>
+          <div data-line-num="47" class="code-line">
+            <span class="dot">··</span>}
+          </div>
+          <div data-line-num="48" class="code-line"><br></div>
+          <div data-line-num="49" class="code-line">
+            <span class="dot">··</span><span class="comment">// My skillset is continuously expanding!</span>
+          </div>
+          <div data-line-num="50" class="code-line">
+            <span class="dot">··</span><span class="identifier">skills</span>() {
+          </div>
+          <div data-line-num="51" class="code-line">
+            <span class="dot">····</span><span class="keyword">return</span> [
+          </div>
+          <div data-line-num="52" class="code-line">
+            <span class="dot">······</span><span class="string">'TypeScript'</span>, <span class="string">'JavaScript'</span>, <span class="string">'Node.js'</span>,
+          </div>
+          <div data-line-num="53" class="code-line">
+            <span class="dot">······</span><span class="string">'Fastify'</span>, <span class="string">'Express'</span>, <span class="string">'GraphQL'</span>,
+          </div>
+          <div data-line-num="54" class="code-line">
+            <span class="dot">······</span><span class="string">'REST APIs'</span>, <span class="string">'React'</span>, <span class="string">'React Native'</span>,
+          </div>
+          <div data-line-num="55" class="code-line">
+            <span class="dot">······</span><span class="string">'Next.js'</span>, <span class="string">'PostgreSQL'</span>, <span class="string">'MongoDB'</span>,
+          </div>
+          <div data-line-num="56" class="code-line">
+            <span class="dot">······</span><span class="string">'Sequelize'</span>, <span class="string">'Drizzle'</span>, <span class="string">'Redis'</span>,
+          </div>
+          <div data-line-num="57" class="code-line">
+            <span class="dot">······</span><span class="string">'AWS (CDK, ECS, Lambda, Cognito, S3)'</span>,
+          </div>
+          <div data-line-num="58" class="code-line">
+            <span class="dot">······</span><span class="string">'UI/UX Design'</span>, <span class="string">'Tailwind'</span>, <span class="string">'Git'</span>,
+          </div>
+          <div data-line-num="59" class="code-line">
+            <span class="dot">······</span><span class="string">'Responsive Web Design'</span>, <span class="string">'Bootstrap'</span>,
+          </div>
+          <div data-line-num="60" class="code-line">
+            <span class="dot">······</span><span class="string">'Monorepos'</span>, <span class="string">'Docker'</span>, <span class="string">'CI/CD'</span>,
+          </div>
+          <div data-line-num="61" class="code-line">
+            <span class="dot">······</span><span class="string">'GitHub Actions'</span>, <span class="string">'Vite'</span>, <span class="string">'SSH'</span>,
+          </div>
+          <div data-line-num="62" class="code-line">
+            <span class="dot">······</span><span class="string">'Webpack'</span>, <span class="string">'Rollup'</span>, <span class="string">'RegExp'</span>,
+          </div>
+          <div data-line-num="63" class="code-line">
+            <span class="dot">······</span><span class="string">'AI-Assisted Software Engineering'</span>,
+          </div>
+          <div data-line-num="64" class="code-line">
+            <span class="dot">······</span><span class="string">'React Testing Library'</span>, <span class="string">'SEO'</span>,
+          </div>
+          <div data-line-num="65" class="code-line">
+            <span class="dot">······</span><span class="string">'WebSockets'</span>, <span class="string">'Agile Development'</span>,
+          </div>
+          <div data-line-num="66" class="code-line">
+            <span class="dot">······</span><span class="string">'Software Architecture'</span>, <span class="string">'ARIA/WCAG'</span>,
+          </div>
+          <div data-line-num="67" class="code-line">
+            <span class="dot">······</span><span class="string">'Technical Leadership'</span>, <span class="string">'Mentoring'</span>, <span class="caret">|</span>
+          </div>
+          <div data-line-num="68" class="code-line">
+            <span class="dot">····</span>];
+          </div>
+          <div data-line-num="69" class="code-line">
+            <span class="dot">··</span>}
+          </div>
+          <div data-line-num="70" class="code-line"><br></div>
+          <div data-line-num="71" class="code-line">}</div>
         </div>
       </div>
     </main>

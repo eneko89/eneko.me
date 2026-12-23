@@ -51,6 +51,7 @@ body.no-animate *:after {
 
 header {
   height: 100vh;
+  height: 100svh;
   background-image: url('../img/bg.jpg');
   background-size: cover;
   background-position: center bottom;
@@ -100,6 +101,103 @@ header > div {
 
 footer > div {
   padding-left: 60px;
+}
+
+header .availability {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px 65px;
+  opacity: 0;
+  animation: rise-in .7s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  animation-delay: 3s;
+  will-change: transform, opacity;
+}
+
+header .availability-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: #3e3e3e;
+  line-height: 1;
+}
+
+header .availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3294a3;
+  flex: 0 0 auto;
+  animation: availability-pulse 1.8s ease-out infinite;
+  animation-delay: 3s;
+}
+
+header a.availability-cv {
+  display: inline-block;
+  color: #3294a3;
+  cursor: pointer;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #3294a3,
+              0 2px 2px rgba(53,151,166,.2);
+  background: transparent;
+  padding: 8px 14px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  line-height: 1;
+  overflow: hidden;
+  transition: color 300ms;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header a.availability-cv:hover {
+  color: #f0f0f0;
+}
+
+header a.availability-cv:after {
+  content: '';
+  background: #3294a3;
+  position: absolute;
+  z-index: -1;
+  transition: width 300ms;
+  width: 0%;
+  height: 100%;
+  top: 0;
+  left: -5px;
+  transform: skewX(-10deg);
+}
+
+header a.availability-cv:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #3294a3,
+              0 0 0 3px rgba(53, 151, 166, 0.3);
+}
+
+header a.availability-cv:hover:after {
+  width: 110%;
+}
+
+@keyframes availability-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(50, 148, 163, .4); }
+  70% { box-shadow: 0 0 0 8px rgba(50, 148, 163, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(50, 148, 163, 0); }
+}
+
+@keyframes rise-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 header h1 {
@@ -200,6 +298,18 @@ footer .line {
   background: #b7b7b7;
 }
 
+body::after {
+  content: '';
+  position: fixed;
+  left: calc(50% - 360px);
+  bottom: 0;
+  width: 2px;
+  height: 30svh;
+  background: #b7b7b7;
+  pointer-events: none;
+  z-index: -1;
+}
+
 header a.scroll {
   position: absolute;
   display: inline-block;
@@ -219,6 +329,7 @@ header a.scroll {
 }
 
 .line,
+body::after,
 header a.scroll,
 main,
 footer {
@@ -423,8 +534,13 @@ button:hover:after {
   text-decoration: none;
 }
 
+.code-line .comment a {
+  color: #8c8c8c;
+}
+
 .social-links a > span:after,
-.code-line .string a:after {
+.code-line .string a:after,
+.code-line .comment a:after {
   position: absolute;
   top: 100%;
   left: 0;
@@ -439,7 +555,9 @@ button:hover:after {
 .social-links a > span:hover:after,
 .social-links a:focus-within > span:after,
 .code-line .string a:hover:after,
-.code-line .string a:focus-within:after {
+.code-line .string a:focus-within:after,
+.code-line .comment a:hover:after,
+.code-line .comment a:focus-within:after {
   opacity: 0.85;
   transform: translateY(1px);
 }
@@ -448,7 +566,8 @@ button:hover:after {
   background: #777;
 }
 
-.code-line .string a:after {
+.code-line .string a:after,
+.code-line .comment a:after {
   background: #86b20c;
 }
 
@@ -818,6 +937,10 @@ footer .made-by br {
     width: 100%;
   }
 
+  body::after {
+    left: 40px;
+  }
+
   header h1 {
     font-size: 50px;
   }
@@ -892,6 +1015,10 @@ footer .made-by br {
 }
 
 @media (max-width: 700px) {
+
+  header .availability {
+    display: none;
+  }
 
   header h1 {
     font-size: 40px;
@@ -997,6 +1124,11 @@ footer .made-by br {
 
   header > div {
     height: 100vh;
+    height: 100svh;
+  }
+
+  header .availability {
+    margin: 0 8vw 3vw 8vw;
   }
 
   header h1 {
@@ -1014,6 +1146,10 @@ footer .made-by br {
     padding-left: 12vw;
   }
 
+  body::after {
+    left: 8vw;
+  }
+
   .line {
     left: 8vw;
   }
@@ -1022,6 +1158,7 @@ footer .made-by br {
     top: initial;
     bottom: 0;
     height: 44vh;
+    height: 44svh;
     background: linear-gradient(
       0deg
       ,#b7b7b7 55%,
@@ -1032,6 +1169,7 @@ footer .made-by br {
   header a.scroll {
     left: calc(8.3vw - 12px);
     bottom: 21vh;
+    bottom: 21svh;
   }
 
   main .code {
@@ -1269,4 +1407,10 @@ footer .made-by br {
     display: none;
   }
 
+}
+
+@supports (font: -apple-system-body) {
+  header h1 {
+    letter-spacing: -1.3px;
+  }
 }
