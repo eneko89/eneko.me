@@ -51,7 +51,6 @@ body.no-animate *:after {
 
 header {
   height: 100vh;
-  height: 100svh;
   background-image: url('../img/bg.jpg');
   background-size: cover;
   background-position: center bottom;
@@ -298,18 +297,6 @@ footer .line {
   background: #b7b7b7;
 }
 
-body::after {
-  content: '';
-  position: fixed;
-  left: calc(50% - 360px);
-  bottom: 0;
-  width: 2px;
-  height: 30svh;
-  background: #b7b7b7;
-  pointer-events: none;
-  z-index: -1;
-}
-
 header a.scroll {
   position: absolute;
   display: inline-block;
@@ -329,7 +316,6 @@ header a.scroll {
 }
 
 .line,
-body::after,
 header a.scroll,
 main,
 footer {
@@ -937,10 +923,6 @@ footer .made-by br {
     width: 100%;
   }
 
-  body::after {
-    left: 40px;
-  }
-
   header h1 {
     font-size: 50px;
   }
@@ -1124,7 +1106,6 @@ footer .made-by br {
 
   header > div {
     height: 100vh;
-    height: 100svh;
   }
 
   header .availability {
@@ -1146,10 +1127,6 @@ footer .made-by br {
     padding-left: 12vw;
   }
 
-  body::after {
-    left: 8vw;
-  }
-
   .line {
     left: 8vw;
   }
@@ -1158,7 +1135,6 @@ footer .made-by br {
     top: initial;
     bottom: 0;
     height: 44vh;
-    height: 44svh;
     background: linear-gradient(
       0deg
       ,#b7b7b7 55%,
@@ -1169,7 +1145,6 @@ footer .made-by br {
   header a.scroll {
     left: calc(8.3vw - 12px);
     bottom: 21vh;
-    bottom: 21svh;
   }
 
   main .code {
