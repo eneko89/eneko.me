@@ -43,35 +43,44 @@ export class ContactModal {
    */
   setListeners() {
     this.dismissIcon.addEventListener('click', () => this.dismissNotifications());
-    this.closeIcon.addEventListener('click', event => this.close(event));
+    this.closeIcon.addEventListener('click', () => this.close());
+    this.container.addEventListener('cancel', event => this.close(event));
     this.submitButton.addEventListener('click', event => this.submit(event));
     this.clickToStartOver.addEventListener('click', event => this.reset(event));
     this.textInput.addEventListener('input', () => this.updateMessageCount());
-    window.addEventListener('keydown', event => this.close(event));
     this.updateMessageCount();
   }
 
   /**
    * Shows the modal window and blocks scroll on the page.
-   *
-   * @listens MouseEvent
    */
   open() {
-    this.container.classList.add('open');
+    if (this.container.open) return;
+
+    this.container.showModal();
+    this.container.focus({ preventScroll: true });
     document.body.classList.add('no-scroll');
+    requestAnimationFrame(() => this.container.classList.add('open'));
   }
 
   /**
-   * Hides the modal. Filters events that aren't clicks or 'Esc' keypesses.
+   * Plays the close animation, then closes the dialog.
    *
-   * @listens MouseEvent
-   * @listens KeyboardEvent
+   * @listens Event
    */
-  close(event) {
-    if (event.type === 'click' || (event.key === 'Escape' || event.key === 'Esc')) {
-      this.container.classList.remove('open');
-      document.body.classList.remove('no-scroll');
-      event.preventDefault();
+  async close(event) {
+    event?.preventDefault();
+    if (!this.container.classList.contains('open')) return;
+
+    this.container.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+
+    await Promise.allSettled(
+      this.container.getAnimations().map(animation => animation.finished)
+    );
+
+    if (!this.container.classList.contains('open')) {
+      this.container.close();
     }
   }
 

@@ -61,8 +61,7 @@ header {
 
 header,
 main,
-footer,
-footer .contact-modal {
+footer {
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -76,10 +75,6 @@ footer {
 
 footer {
   overflow: visible;
-}
-
-footer .contact-modal {
-  align-items: flex-start;
 }
 
 header > div,
@@ -620,16 +615,30 @@ footer .contact-modal {
   font-size: 22px;
   color: #3c3c3c;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   height: 100%;
   width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
   visibility: hidden;
-  z-index: 10;
   background: #f0f0f0;
   transform: translateY(-50px);
   opacity: 0;
+  overflow: hidden;
   transition: opacity .15s linear, transform .3s ease-out, visibility .3s;
+}
+
+footer .contact-modal[open] {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+footer .contact-modal::backdrop {
+  background: transparent;
 }
 
 footer .contact-modal > svg.close-modal {
