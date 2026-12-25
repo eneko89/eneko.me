@@ -57,9 +57,19 @@ export class ContactModal {
   open() {
     if (this.container.open) return;
 
+    // Save the scroll position
+    this.pageScrollY = window.scrollY;
+
+    // Show modal and block scroll. The 'modal-open' class on body sets
+    // 'position: fixed', which makes the window's scroll position collapse
+    // to 0 and snap to the top. That's why we offset it by -this.pageScrollY.
     this.container.showModal();
     this.container.focus({ preventScroll: true });
-    document.body.classList.add('no-scroll');
+    document.body.style.top = `${-this.pageScrollY}px`;
+    document.body.classList.add('modal-open', 'no-scroll');
+
+    // Add the 'open' class on the next browser turn, so that CSS transitions
+    // can run ('showModal' sets 'display' from 'none' to 'block').
     requestAnimationFrame(() => this.container.classList.add('open'));
   }
 
@@ -72,9 +82,15 @@ export class ContactModal {
     event?.preventDefault();
     if (!this.container.classList.contains('open')) return;
 
+    // Start the close transition.
     this.container.classList.remove('open');
-    document.body.classList.remove('no-scroll');
 
+    // Unlock body, remove the top offset and restore the scroll position.
+    document.body.classList.remove('modal-open', 'no-scroll');
+    document.body.style.top = '';
+    window.scrollTo(0, this.pageScrollY);
+
+    // Wait for the transition to finish before closing the modal.
     await Promise.allSettled(
       this.container.getAnimations().map(animation => animation.finished)
     );
