@@ -635,18 +635,22 @@ footer .contact-modal {
   margin: 0;
   padding: 0;
   border: none;
-  visibility: hidden;
   background: #f0f0f0;
   transform: translateY(-50px);
   opacity: 0;
   overflow: hidden;
-  transition: opacity .15s linear, transform .3s ease-out, visibility .3s;
+  transition: opacity .15s linear, transform .3s ease-out;
 }
 
 footer .contact-modal[open] {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+}
+
+footer .contact-modal.open {
+  opacity: 1;
+  transform: none;
 }
 
 footer .contact-modal::backdrop {
@@ -678,12 +682,6 @@ footer .contact-modal form {
   flex: 1;
   display: flex;
   flex-direction: column;
-}
-
-footer .contact-modal.open {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
 }
 
 footer .contact-modal h1 {
