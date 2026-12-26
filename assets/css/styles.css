@@ -1392,6 +1392,7 @@ footer .made-by br {
 
 }
 
+/* Apply a letter-spacing fix just in Safari (both iOS/macOS). */
 @supports (font: -apple-system-body) {
   header h1 {
     letter-spacing: -1.3px;
