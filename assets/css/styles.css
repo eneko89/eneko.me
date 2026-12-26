@@ -620,10 +620,12 @@ footer .contact-modal {
   padding: 0;
   border: none;
   background: #f9f9f9;
-  transform: translateY(-50px);
+  transform: translateY(-24px);
   opacity: 0;
   overflow: hidden;
-  transition: opacity .15s linear, transform .3s ease-out;
+  transition:
+    opacity .22s cubic-bezier(0.4, 0, 1, 1),
+    transform .22s cubic-bezier(0.4, 0, 1, 1);
 }
 
 footer .contact-modal[open] {
@@ -635,6 +637,9 @@ footer .contact-modal[open] {
 footer .contact-modal.open {
   opacity: 1;
   transform: none;
+  transition:
+    opacity .32s cubic-bezier(0.33, 1, 0.68, 1),
+    transform .32s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 footer .contact-modal::backdrop {
