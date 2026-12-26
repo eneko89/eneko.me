@@ -1123,7 +1123,7 @@ footer .made-by br {
   }
 
   header .line {
-    top: 0;
+    top: 20px;
     bottom: auto;
     height: 100%;
     background: linear-gradient(
@@ -1148,7 +1148,7 @@ footer .made-by br {
       clamp(12px, 3.5vw, 18px)
       clamp(8px, 3vw, 14px)
       clamp(38px, 10vw, 46px);
-    font-size: clamp(26px, 7.6vw, 34px);
+    font-size: clamp(26px, 8vw, 35px);
     line-height: 1.4;
   }
 
@@ -1260,9 +1260,10 @@ footer .made-by br {
   }
 
   footer .contact-modal .submission .notifications svg.dismiss {
-    top: clamp(18px, 7.65vw, 28px);
+    top: 50%;
     right: clamp(18px, 7.65vw, 28px);
     width: clamp(16px, 5.8vw, 22px);
+    transform: translateY(-50%);
   }
 
   footer .contact-modal .submission button {
@@ -1370,8 +1371,9 @@ footer .made-by br {
 
   footer .contact-modal .submission .notifications svg.dismiss {
     width: 5.7vh;
-    top: 4.9vh;
+    top: 50%;
     right: 5.4vh;
+    transform: translateY(-50%);
   }
 
   footer .contact-modal .submission button {
