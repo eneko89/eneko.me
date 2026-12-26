@@ -1308,10 +1308,16 @@ footer .made-by br {
 
   footer .contact-modal {
     font-size: 2.8vw;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   footer .contact-modal > div {
     width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
   }
 
   footer .contact-modal > svg.close-modal {
