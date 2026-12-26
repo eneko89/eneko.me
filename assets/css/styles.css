@@ -637,11 +637,6 @@ footer .contact-modal.open {
   transform: none;
 }
 
-footer .contact-modal:focus,
-footer .contact-modal:focus-visible {
-  outline: none;
-}
-
 footer .contact-modal::backdrop {
   background: transparent;
 }
@@ -707,6 +702,8 @@ footer .contact-modal input.email-input {
   width: 210px;
 }
 
+footer .contact-modal:focus,
+footer .contact-modal:focus-visible,
 footer .contact-modal input:focus,
 footer .contact-modal textarea:focus {
   outline: none;
