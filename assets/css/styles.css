@@ -637,6 +637,11 @@ footer .contact-modal.open {
   transform: none;
 }
 
+footer .contact-modal:focus,
+footer .contact-modal:focus-visible {
+  outline: none;
+}
+
 footer .contact-modal::backdrop {
   background: transparent;
 }
@@ -1330,6 +1335,7 @@ footer .made-by br {
 
   footer .contact-modal .message-field {
     margin: 3.24vh 0;
+    min-height: 250px;
   }
 
   footer .contact-modal textarea {
