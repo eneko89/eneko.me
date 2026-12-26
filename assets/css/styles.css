@@ -42,11 +42,6 @@ body.no-scroll {
   overflow: hidden;
 }
 
-html:has(body.modal-open),
-body.modal-open {
-  background-color: #f0f0f0;
-}
-
 body.modal-open {
   position: fixed;
   left: 0;
