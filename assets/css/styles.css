@@ -4,7 +4,6 @@
  * @copyright 2020–2026 Eneko Sanz
  * @license MIT
  */
-
 @import 'lib/normalize.css';
 @import 'fonts.css';
 
@@ -388,16 +387,6 @@ header a.scroll:focus-within:after  {
   80% { transform: translateY(19px); opacity: 0; height: 0; }
   81% { transform: translateY(0); opacity: 0; height: 8px; }
   100% { opacity: 1; height: 8px; }
-}
-
-@keyframes scroll-short {
-  0% { opacity: 1; height: 7px; }
-  20% { opacity: 1; height: 7px; }
-  30% { transform: translateY(0); opacity: 1; height: 16px; }
-  40% { opacity: 1; }
-  80% { transform: translateY(16px); opacity: 0; height: 0; }
-  81% { transform: translateY(0); opacity: 0; height: 7px; }
-  100% { opacity: 1; height: 7px; }
 }
 
 main .code {
@@ -939,6 +928,7 @@ footer .made-by br {
 @media (max-width: 800px) {
 
   header > div,
+  main > div,
   footer > div,
   footer .contact-modal > div {
     width: 100%;
@@ -979,40 +969,16 @@ footer .made-by br {
     content: '';
   }
 
+  footer .contact-modal {
+    font-size: 21px;
+  }
+
   footer .contact-modal form {
     padding: 0 40px;
   }
 
   footer .contact-modal > svg.close-modal {
     right: 40px;
-  }
-
-}
-
-@media (max-width: 750px) {
-
-  header h1 {
-    font-size: 46px;
-  }
-
-  header h2 {
-    font-size: 20px;
-  }
-
-  main .code {
-    font-size: 14px;
-  }
-
-  footer .contact-modal {
-    font-size: 21px;
-  }
-
-  footer .contact-modal form {
-    padding: 0 4vw;
-  }
-
-  footer .contact-modal > svg.close-modal {
-    right: 30px;
   }
 
 }
@@ -1029,6 +995,10 @@ footer .made-by br {
 
   header h2 {
     font-size: 17px;
+  }
+
+  main .code {
+    font-size: 14px;
   }
 
   main .code.wide-format {
@@ -1061,6 +1031,14 @@ footer .made-by br {
   footer h1 {
     font-size: 28px;
     margin-bottom: 15px;
+  }
+
+  footer .contact-modal form {
+    padding: 0 4vw;
+  }
+
+  footer .contact-modal > svg.close-modal {
+    right: 30px;
   }
 
 }
@@ -1118,6 +1096,43 @@ footer .made-by br {
 
 }
 
+@media (max-width: 500px), (max-height: 500px) and (min-width: 550px) {
+
+  header {
+    height: auto;
+    align-items: stretch;
+  }
+
+  header > div,
+  main > div,
+  footer > div {
+    position: relative;
+    height: auto;
+    width: 100%;
+  }
+
+  header a.scroll {
+    display: none;
+  }
+
+  header h2 {
+    text-align: left;
+    margin-bottom: 28px;
+  }
+
+  header .line {
+    top: 0;
+    bottom: auto;
+    height: 100%;
+    background: linear-gradient(
+      0deg,
+      #b7b7b7 35%,
+      rgba(183,183,183,0) 98%
+    );
+  }
+
+}
+
 @media (max-width: 500px) {
 
   header {
@@ -1125,120 +1140,63 @@ footer .made-by br {
     background-size: initial;
   }
 
-  header > div {
-    height: 100vh;
-  }
-
-  header .availability {
-    margin: 0 8vw 3vw 8vw;
-  }
-
   header h1 {
-    margin: 8vw 8vw 3vw 8vw;
-    font-size: 8.2vw;
+    margin:
+      clamp(24px, 8vw, 36px)
+      clamp(12px, 3.5vw, 18px)
+      clamp(8px, 3vw, 14px)
+      clamp(38px, 10vw, 46px);
+    font-size: clamp(26px, 7.6vw, 34px);
     line-height: 1.4;
   }
 
   header h2 {
-    font-size: 5vw;
-    margin: 2vw 8.5vw 0 8.5vw;
+    font-size: clamp(16px, 4.6vw, 20px);
+    margin:
+      clamp(6px, 2vw, 10px)
+      clamp(16px, 5vw, 24px)
+      clamp(25px, 5vw, 28px)
+      clamp(38px, 10vw, 46px);
   }
 
   footer > div {
-    padding-left: 12vw;
+    padding-left: clamp(38px, 10vw, 46px);
   }
 
   .line {
-    left: 8vw;
-  }
-
-  header .line {
-    top: initial;
-    bottom: 0;
-    height: 44vh;
-    background: linear-gradient(
-      0deg
-      ,#b7b7b7 55%,
-      rgba(183,183,183,0) 100%
-    );
-  }
-
-  header a.scroll {
-    left: calc(8.3vw - 12px);
-    bottom: 21vh;
+    left: clamp(23px, 6.2vw, 28px);
   }
 
   main .code {
-    margin-left: 10.5vw;
-    font-size: 3.3vw;
+    margin-left: clamp(38px, 10vw, 46px);
+    margin-right: clamp(4px, 2vw, 12px);
+    font-size: clamp(11.9px, 3.25vw, 14.7px);
   }
 
   main .code .code-line:before {
-    left: -8.4vw;
-  }
-
-  footer .social-links {
-    margin-bottom: 90px;
-  }
-
-  footer .contact-modal {
-    font-size: 5.9vw;
-  }
-
-  footer .contact-modal h1 {
-    font-size: 9.5vw;
-    height: 15vw;
-    margin: 5vw 15vw 0 4vw;
-  }
-
-  footer .contact-modal > svg.close-modal {
-    right: 4vw;
-    top: 6vw;
-    width: 7.5vw;
-  }
-
-  footer .contact-modal input.name-input {
-    width: 32vw;
-  }
-
-  footer .contact-modal input.email-input {
-    width: 58vw;
-  }
-
-  footer .contact-modal .message-field {
-    margin: 4vw 0;
-  }
-
-  footer .contact-modal .message-count {
-    font-size: 3.6vw;
-  }
-
-  footer .contact-modal .submission {
-    margin-bottom: 4vw;
-  }
-
-  footer .contact-modal .submission .notifications {
-    margin-bottom: 4vw;
-    padding: 5.3vw 33vw 5.3vw 7.2vw;
-    font-size: 4.55vw;
-  }
-
-  footer .contact-modal .submission .notifications svg.dismiss {
-    top: 7.65vw;
-    right: 7.65vw;
-    width: 5.8vw;
-  }
-
-  footer .contact-modal .submission button {
-    font-size: 4.5vw;
+    left: calc(-1 * clamp(33px, 8.8vw, 40px));
   }
 
   footer .social-links {
     flex-direction: column;
+    margin-bottom: 90px;
+    font-size: clamp(15px, 4vw, 16px);
   }
 
   footer .social-links a {
     width: 100%;
+  }
+
+  footer h1 {
+    font-size: clamp(26px, 7vw, 28px);
+  }
+
+  footer .social-links svg {
+    height: clamp(18px, 5vw, 20px);
+  }
+
+  footer .made-by {
+    font-size: clamp(11px, 3vw, 12px);
   }
 
   footer .made-by br {
@@ -1249,34 +1207,65 @@ footer .made-by br {
     line-height: 24px;
   }
 
-}
-
-@media (max-width: 360px) {
-
-  footer h1 {
-    font-size: 26px;
+  footer .contact-modal {
+    font-size: clamp(18px, 5.9vw, 23px);
   }
 
-  footer .social-links {
-    font-size: 15px;
+  footer .contact-modal h1 {
+    font-size: clamp(28px, 9.5vw, 37px);
+    height: clamp(48px, 15vw, 58px);
+    margin:
+      clamp(16px, 5vw, 24px)
+      clamp(48px, 15vw, 64px)
+      0
+      clamp(12px, 4vw, 18px);
   }
 
-  footer .social-links svg {
-    height: 18px;
+  footer .contact-modal > svg.close-modal {
+    right: clamp(14px, 4vw, 20px);
+    top: clamp(18px, 6vw, 28px);
+    width: clamp(24px, 7.5vw, 30px);
   }
 
-  footer .social-links .get-in-touch button {
-    font-size: 15px;
+  footer .contact-modal input.name-input {
+    width: clamp(110px, 32vw, 140px);
+  }
+
+  footer .contact-modal input.email-input {
+    width: clamp(180px, 58vw, 230px);
+  }
+
+  footer .contact-modal .message-field {
+    margin: clamp(14px, 4vw, 20px) 0;
+  }
+
+  footer .contact-modal .message-count {
+    font-size: clamp(12px, 3.6vw, 14px);
+  }
+
+  footer .contact-modal .submission {
+    margin-bottom: clamp(14px, 4vw, 20px);
+  }
+
+  footer .contact-modal .submission .notifications {
+    margin-bottom: clamp(14px, 4vw, 20px);
+    padding:
+      clamp(16px, 5.3vw, 22px)
+      clamp(72px, 33vw, 120px)
+      clamp(16px, 5.3vw, 22px)
+      clamp(20px, 7.2vw, 28px);
+    font-size: clamp(14px, 4.55vw, 18px);
+  }
+
+  footer .contact-modal .submission .notifications svg.dismiss {
+    top: clamp(18px, 7.65vw, 28px);
+    right: clamp(18px, 7.65vw, 28px);
+    width: clamp(16px, 5.8vw, 22px);
+  }
+
+  footer .contact-modal .submission button {
+    font-size: clamp(14px, 4.5vw, 16px);
     padding: 16px 30px;
-  }
-
-  footer .made-by {
-    font-size: 11px;
-    padding-bottom: 10px;
-  }
-
-  footer .made-by svg {
-    height: 10px;
   }
 
 }
@@ -1288,19 +1277,36 @@ footer .made-by br {
     background-position: right bottom;
   }
 
+  header .availability {
+    display: none;
+  }
+
   header h1 {
-    font-size: 8.6vh;
+    font-size: clamp(28px, 8.6vh, 40px);
+    margin-top: clamp(12px, 4vh, 20px);
+    margin-left: 55px;
   }
 
   header h2 {
-    font-size: 4.7vh;
-    margin-right: 6vw;
-    margin-bottom: 44vh;
+    font-size: clamp(15px, 4.7vh, 20px);
     margin-top: 2vh;
+    margin-right: 6vw;
+    margin-bottom: 24px;
+    margin-left: 55px;
   }
 
-  header a.scroll {
-    bottom: 26vh;
+  footer > div {
+    padding-left: 55px;
+  }
+
+  main .code {
+    margin-left: 55px;
+  }
+
+  main .code .code-line:before {
+    left: -55px;
+    width: 40px;
+    text-align: center;
   }
 
   footer .contact-modal {
@@ -1362,25 +1368,6 @@ footer .made-by br {
   footer .contact-modal .submission button {
     padding: 4.75vh;
     font-size: 4.3vh;
-  }
-
-}
-
-@media (max-height: 500px) and (min-width: 550px), (max-width: 360px) {
-
-  header a.scroll {
-    font-size: 14px;
-  }
-
-  header a.scroll:before {
-    top: 0;
-    left: 1px;
-    width: 22px;
-    height: 37px;
-  }
-
-  header a.scroll:after {
-    animation-name: scroll-short;
   }
 
 }
