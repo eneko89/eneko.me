@@ -56,6 +56,7 @@ body.no-animate *:after {
 }
 
 header {
+  position: relative;
   height: 100vh;
   background-image: url('../img/bg.jpg');
   background-size: cover;
@@ -63,6 +64,16 @@ header {
   background-repeat: no-repeat;
   background-color: rgba(255, 255, 255, 0.6);
   background-blend-mode: lighten;
+}
+
+header .hero-facets {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 header,
@@ -97,6 +108,7 @@ main .code.narrow-format {
 
 header > div {
   position: absolute;
+  z-index: 1;
 }
 
 footer > div {
@@ -1403,7 +1415,22 @@ footer .made-by br {
 
 }
 
-/* Apply a letter-spacing fix just in Safari (both iOS/macOS). */
+/* Desktop hero uses the animated SVG mesh instead of the photo */
+@media (min-width: 801px) and (min-height: 501px) {
+
+  header {
+    background-image: none;
+    background-color: #f9f9f9;
+    background-blend-mode: normal;
+  }
+
+  header .hero-facets {
+    display: block;
+  }
+
+}
+
+/* Apply a letter-spacing fix just in Safari (both iOS/macOS) */
 @supports (font: -apple-system-body) {
   header h1 {
     letter-spacing: -1.3px;
