@@ -58,22 +58,21 @@ body.no-animate *:after {
 header {
   position: relative;
   height: 100vh;
-  background-image: url('../img/bg.jpg');
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  background-color: rgba(255, 255, 255, 0.6);
-  background-blend-mode: lighten;
+  background-color: #f9f9f9;
 }
 
 header .hero-facets {
-  display: none;
+  display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   z-index: 0;
+}
+
+header .hero-facets-full {
+  display: none;
 }
 
 header,
@@ -1149,11 +1148,6 @@ footer .made-by br {
 
 @media (max-width: 500px) {
 
-  header {
-    background-position: 41% 57%;
-    background-size: initial;
-  }
-
   header h1 {
     margin:
       clamp(24px, 8vw, 36px)
@@ -1287,11 +1281,6 @@ footer .made-by br {
 
 @media (max-height: 500px) and (min-width: 550px) {
 
-  header {
-    background-size: 118%;
-    background-position: right bottom;
-  }
-
   header .availability {
     display: none;
   }
@@ -1415,17 +1404,15 @@ footer .made-by br {
 
 }
 
-/* Desktop hero uses the animated SVG mesh instead of the photo */
+/* Desktop uses the full facet mesh; smaller screens use the simple one */
 @media (min-width: 801px) and (min-height: 501px) {
 
-  header {
-    background-image: none;
-    background-color: #f9f9f9;
-    background-blend-mode: normal;
+  header .hero-facets-full {
+    display: inline;
   }
 
-  header .hero-facets {
-    display: block;
+  header .hero-facets-simple {
+    display: none;
   }
 
 }

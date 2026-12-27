@@ -1,5 +1,5 @@
 /**
- * @file Desktop hero facet motion.
+ * @file Hero SVG facet animation.
  * @author Eneko Sanz <contact@eneko.me>
  * @copyright 2020–2026 Eneko Sanz
  * @license MIT
@@ -8,7 +8,7 @@ const desktopQuery = '(min-width: 801px) and (min-height: 501px)';
 const reduceMotionQuery = '(prefers-reduced-motion: reduce)';
 
 /**
- * Drifts the shared vertices of the desktop hero mesh.
+ * Drifts the shared vertices of the hero SVG mesh.
  *
  * @final
  */
@@ -86,9 +86,7 @@ export class HeroFacets {
    * Starts or stops the drift when viewport or motion settings change.
    */
   onChange() {
-    const shouldRun = this.desktopQuery.matches &&
-      !this.reduceMotionQuery.matches &&
-      !document.hidden;
+    const shouldRun = !this.reduceMotionQuery.matches && !document.hidden;
 
     if (shouldRun) {
       this.start();
