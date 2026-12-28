@@ -23,8 +23,13 @@ export class HeroFacets {
     }
 
     this.polygons = Array.from(this.svg.querySelectorAll('polygon'));
+    this.polygonIds = this.polygons.map(polygon =>
+      polygon.getAttribute('data-vertices').split(' ')
+    );
+
     this.desktopQuery = window.matchMedia(desktopQuery);
     this.reduceMotionQuery = window.matchMedia(reduceMotionQuery);
+
     this.frame = 0;
     this.running = false;
 
@@ -145,8 +150,8 @@ export class HeroFacets {
       points[id] = x.toFixed(2) + ',' + y.toFixed(2);
     });
 
-    this.polygons.forEach(polygon => {
-      const ids = polygon.getAttribute('data-vertices').split(' ');
+    this.polygons.forEach((polygon, index) => {
+      const ids = this.polygonIds[index];
       polygon.setAttribute('points', ids.map(id => points[id]).join(' '));
     });
   }
