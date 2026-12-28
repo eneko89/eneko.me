@@ -18,12 +18,18 @@ export class HeroFacets {
    */
   constructor() {
     this.svg = document.querySelector('header .hero-facets');
-    if (!this.svg) {
-      return;
-    }
+    if (!this.svg) return;
 
-    this.polygons = Array.from(this.svg.querySelectorAll('polygon'));
-    this.polygonIds = this.polygons.map(polygon =>
+    this.fullPolygons = Array.from(
+      this.svg.querySelectorAll('.hero-facets-full polygon')
+    );
+    this.fullPolygonIds = this.fullPolygons.map(polygon =>
+      polygon.getAttribute('data-vertices').split(' ')
+    );
+    this.simplePolygons = Array.from(
+      this.svg.querySelectorAll('.hero-facets-simple polygon')
+    );
+    this.simplePolygonIds = this.simplePolygons.map(polygon =>
       polygon.getAttribute('data-vertices').split(' ')
     );
 
@@ -150,8 +156,12 @@ export class HeroFacets {
       points[id] = x.toFixed(2) + ',' + y.toFixed(2);
     });
 
-    this.polygons.forEach((polygon, index) => {
-      const ids = this.polygonIds[index];
+    const desktop = this.desktopQuery.matches;
+    const polygons = desktop ? this.fullPolygons : this.simplePolygons;
+    const polygonIds = desktop ? this.fullPolygonIds : this.simplePolygonIds;
+
+    polygons.forEach((polygon, index) => {
+      const ids = polygonIds[index];
       polygon.setAttribute('points', ids.map(id => points[id]).join(' '));
     });
   }
