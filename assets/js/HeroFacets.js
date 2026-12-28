@@ -56,11 +56,12 @@ export class HeroFacets {
         x: 1952, y: 0,
         ax: 70, ay: 0,
         px: 2.1, py: 0,
-        tx: 7, ty: 7
+        tx: 5.6, ty: 5.6
       },
       topRight: { x: 2036, y: 0 },
       l228: { x: 0, y: 228 },
       l571: { x: 0, y: 571 },
+      l800: { x: 0, y: 800 },
       l943: { x: 0, y: 943 },
       r61: { x: 2400, y: 61 },
       r890: { x: 2400, y: 890 },
@@ -72,16 +73,16 @@ export class HeroFacets {
         tx: 5.5, ty: 5
       },
       tip: {
-        x: 1227, y: 1060,
-        ax: 124, ay: 90,
+        x: 1239, y: 1020,
+        ax: 136, ay: 90,
         px: 1.8, py: 0.6,
-        tx: 6.5, ty: 5.5
+        tx: 5.2, ty: 4.4
       },
       peak: {
         x: 2095, y: 835,
         ax: 98, ay: 76,
         px: 2.6, py: 1.2,
-        tx: 5.5, ty: 6.5
+        tx: 4.4, ty: 5.2
       }
     };
 
