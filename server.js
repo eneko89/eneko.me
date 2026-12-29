@@ -9,7 +9,6 @@
 import express from 'express';
 import nodemailer from 'nodemailer';
 import morgan from 'morgan';
-import bodyParser from 'body-parser';
 import compression from 'compression';
 import { createRateLimiter } from './rate-limiter.js';
 
@@ -45,7 +44,7 @@ if (app.get('env') === 'development') {
 
 // Parse application/json content-type bodies (populates req.body).
 // 64kb covers a max-length message; the field caps below are the real limit.
-app.use(bodyParser.json({ limit: '64kb' }));
+app.use(express.json({ limit: '64kb' }));
 
 // Rate limiter for the /contact endpoint. We are using the defaults from
 // rate-limiter.js here, so: globalHourMax = 20, globalDayMax = 50, ipHourMax = 5
