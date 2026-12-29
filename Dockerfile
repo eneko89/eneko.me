@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
-# Adjust NODE_VERSION as desired
-ARG NODE_VERSION=20.14.0
+# Keep NODE_VERSION in sync with .nvmrc and package.json engines.
+ARG NODE_VERSION=26.15.1
 FROM node:${NODE_VERSION}-slim AS base
 
 LABEL fly_launch_runtime="Node.js"
