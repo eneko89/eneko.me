@@ -65,7 +65,7 @@ const TEXT_MAX = 5000;
  */
 function contactPayload(body) {
   if (!body || typeof body !== 'object') {
-    return { error: 'Invalid message.' };
+    return { error: 'Invalid message format.' };
   }
 
   const name = typeof body.name === 'string' ? body.name.trim() : '';
@@ -75,9 +75,11 @@ function contactPayload(body) {
   if (!email || email.length > EMAIL_MAX || !/^.+@.+\..+$/.test(email)) {
     return { error: 'Wrong e-mail address.' };
   }
+
   if (!name || name.length > NAME_MAX || !text || text.length > TEXT_MAX) {
-    return { error: 'Invalid message.' };
+    return { error: 'Message is too long.' };
   }
+
   return { name: name, email: email, text: text };
 }
 
@@ -95,12 +97,15 @@ app.post('/contact', function(req, res) {
     return;
   }
 
-  // Fly Proxy sets Fly-Client-IP to the address it accepted and overwrites any
+  // Fly.io sets Fly-Client-IP to the address it accepted and overwrites any
   // value the client sent. A missing header shares the 'unknown' bucket.
   const decision = contactLimiter.tryAccept(req.get('fly-client-ip'));
   if (!decision.ok) {
     res.set('Retry-After', String(decision.retryAfter));
-    res.status(429).send({ error: 'Too many messages.' });
+    res.status(429).send({
+      error: 'Too many messages.',
+      retryAfter: decision.retryAfter
+    });
     return;
   }
 

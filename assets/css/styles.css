@@ -678,7 +678,7 @@ footer .contact-modal > div {
 }
 
 footer .contact-modal form {
-  padding: 0 65px;
+  padding: 0 55px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -853,7 +853,7 @@ footer .contact-modal .submission button span.show {
 footer .contact-modal .submission .notifications {
   flex: 1;
   margin-left: 20px;
-  padding: 20px 60px 20px 25px;
+  padding: 20px 60px 20px 23px;
   text-align: center;
   font-size: 17px;
   letter-spacing: 0.5px;
@@ -1259,7 +1259,7 @@ footer .made-by br {
     margin-bottom: clamp(14px, 4vw, 20px);
     padding:
       clamp(16px, 5.3vw, 22px)
-      clamp(72px, 33vw, 120px)
+      clamp(72px, 28vw, 120px)
       clamp(16px, 5.3vw, 22px)
       clamp(20px, 7.2vw, 28px);
     font-size: clamp(14px, 4.55vw, 18px);

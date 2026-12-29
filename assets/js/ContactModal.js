@@ -24,6 +24,7 @@ export class ContactModal {
     this.emptyError = query('.notifications .empty-error')[0];
     this.unknownError = query('.notifications .unknown-error')[0];
     this.rateLimitError = query('.notifications .rate-limit-error')[0];
+    this.rateLimitMessage = this.rateLimitError.textContent;
     this.alreadySentError = query('.notifications .already-sent-error')[0];
     this.clickToStartOver = query('.notifications .already-sent-error > a')[0];
     this.successNotification = query('.notifications .success-notification')[0];
@@ -171,6 +172,60 @@ export class ContactModal {
   }
 
   /**
+   * Parses retryAfter from a 429 response and shows the rate-limit message in
+   * .rate-limit-error with {time} replaced by the wait time (e.g. '20 secs').
+   *
+   * @param {string} responseText
+   */
+  showRateLimitError(responseText) {
+    let retryAfter;
+    try {
+      retryAfter = JSON.parse(responseText).retryAfter;
+    } catch {
+      this.showNotification('unknownError');
+      return;
+    }
+
+    if (typeof retryAfter !== 'number' || retryAfter < 1) {
+      this.showNotification('unknownError');
+      return;
+    }
+
+    this.rateLimitError.textContent = this.rateLimitMessage.replace(
+      '{time}',
+      this.formatWaitTime(retryAfter)
+    );
+    this.showNotification('rateLimitError');
+  }
+
+  /**
+   * Formats a wait in seconds as 'n sec', 'n min' or 'n hr'. Units take an
+   * 's' when n is not 1. Minutes and hours are rounded up.
+   *
+   * @param  {number} seconds
+   * @return {string}
+   */
+  formatWaitTime(seconds) {
+    let value;
+    let unit;
+    if (seconds < 60) {
+      value = seconds;
+      unit = 'sec';
+    } else if (seconds < 3600) {
+      value = Math.ceil(seconds / 60);
+      unit = 'min';
+      if (value === 60) {
+        value = 1;
+        unit = 'hr';
+      }
+    } else {
+      value = Math.ceil(seconds / 3600);
+      unit = 'hr';
+    }
+    return value + ' ' + unit + (value === 1 ? '' : 's');
+  }
+
+  /**
    * Hides all notifications.
    *
    * @listens MouseEvent
@@ -203,7 +258,7 @@ export class ContactModal {
   /**
    * Returns true if inputs are not empty after trimming, emailInput contains
    * a valid e-mail and the data has not been already submitted previously.
-   * If no, returns false and shows the corresponding error notification.
+   * Returns false and shows the corresponding error notification otherwise.
    * 
    * @return {boolean}
    */
@@ -243,11 +298,15 @@ export class ContactModal {
   }
 
   /**
-   * If data in inputs is valid, submits the form to /contact. If the server
-   * returns an error or something unexpected happens, it shows unknownError
-   * notification. If the request is successful, successNotification is shown
-   * and the hash of the data is stored, so that validation prevents from
-   * submitting the same again.
+   * If data in inputs is valid, submits the form to /contact.
+   * 
+   * If the server returns a 429, showRateLimitError is called. If the server
+   * returns any other type of error or something unexpected happens, it shows
+   * the unknownError notification.
+   * 
+   * If the request is successful, successNotification is shown and the hash
+   * of the data is stored, so that validation prevents from submitting the
+   * same data again.
    *
    * @listens MouseEvent
    * @param   {MouseEvent} event
@@ -268,7 +327,7 @@ export class ContactModal {
           this.showNotification('successNotification');
           this.currentDataHash = this.getDataHash();
         } else if (request.status === 429) {
-          this.showNotification('rateLimitError');
+          this.showRateLimitError(request.responseText);
         } else {
           this.showNotification('unknownError');
         }
