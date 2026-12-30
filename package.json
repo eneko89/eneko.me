@@ -20,24 +20,24 @@
     "watch": "onchange 'assets/**/*' -- npm run build"
   },
   "dependencies": {
-    "cachekill": "~3.0.1",
-    "clean-css-cli": "~5.3.0",
     "compression": "~1.8.2",
-    "cpy-cli": "~3.1.1",
-    "del-cli": "~3.0.1",
-    "eslint": "~7.26.0",
     "express": "~4.22.3",
-    "make-dir-cli": "~3.0.0",
     "morgan": "~1.12.1",
-    "nodemailer": "~11.4.1",
-    "rollup": "~2.47.0",
-    "rollup-plugin-terser": "~7.0.2"
+    "nodemailer": "~11.4.1"
   },
   "devDependencies": {
     "@flydotio/dockerfile": "^0.7.16",
+    "cachekill": "~3.0.1",
+    "clean-css-cli": "~5.3.0",
+    "cpy-cli": "~3.1.1",
+    "del-cli": "~3.0.1",
     "dotenv": "~9.0.2",
+    "eslint": "~7.26.0",
+    "make-dir-cli": "~3.0.0",
     "nodemon": "~2.0.7",
-    "onchange": "~7.1.0"
+    "onchange": "~7.1.0",
+    "rollup": "~2.47.0",
+    "rollup-plugin-terser": "~7.0.2"
   },
   "engines": {
     "node": ">=26.15.1"
