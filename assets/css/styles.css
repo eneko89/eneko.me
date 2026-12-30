@@ -711,11 +711,11 @@ footer .contact-modal input:-webkit-autofill:focus {
 }
 
 footer .contact-modal input.name-input {
-  width: 110px;
+  width: 115px;
 }
 
 footer .contact-modal input.email-input {
-  width: 210px;
+  width: 225px;
 }
 
 footer .contact-modal:focus,
