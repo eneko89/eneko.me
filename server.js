@@ -129,6 +129,7 @@ app.use(function(req, res) {
 });
 
 // Start the HTTP server.
-app.listen(app.get('port'), function() {
+app.listen(app.get('port'), function(error) {
+  if (error) throw error;
   console.log('HTTP server listening on port ' + app.get('port'));
 });
