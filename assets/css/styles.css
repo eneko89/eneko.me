@@ -1434,3 +1434,34 @@ footer .made-by br {
   }
 
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+  header .availability,
+  header span.reveal-text,
+  header h2,
+  .line,
+  header a.scroll,
+  main,
+  footer {
+    opacity: 1;
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  header span.reveal-block {
+    animation: none;
+  }
+
+  header .availability-dot,
+  header a.scroll:after {
+    animation-delay: 0s;
+  }
+
+  footer .contact-modal,
+  footer .contact-modal.open {
+    transition: none;
+  }
+
+}

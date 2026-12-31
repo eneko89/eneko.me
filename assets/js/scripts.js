@@ -13,6 +13,7 @@ const scrollToAnchor = document.getElementsByClassName('scroll')[0];
 const getInTouchButton = document.querySelectorAll('.get-in-touch > button')[0];
 const cvDownloadLinks = document.querySelectorAll('a.cv-download');
 const fingerprintedCvLink = document.querySelector('.availability-cv');
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // The build fingerprints asset URLs, but only rewrites the first match in HTML.
 // TODO: Fix the fingerprinting library.
@@ -30,7 +31,13 @@ if(history && history.scrollRestoration) {
 // Removes '.no-animate' on body element to start the intro animation. When
 // the animation finishes, removes '.no-scroll' class to unlock the screen.
 document.body.classList.remove('no-animate');
-window.setTimeout(() => document.body.classList.remove('no-scroll'), 3800);
+
+// With reduced motion the intro is skipped, so the screen unlocks immediately.
+if (reduceMotionQuery.matches) {
+  document.body.classList.remove('no-scroll');
+} else {
+  window.setTimeout(() => document.body.classList.remove('no-scroll'), 3800);
+}
 
 // Starts the desktop hero SVG facet animation.
 new HeroFacets();

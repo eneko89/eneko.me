@@ -70,8 +70,13 @@ export class ContactModal {
     document.body.classList.add('modal-open', 'no-scroll');
 
     // Add the 'open' class on the next browser turn, so that CSS transitions
-    // can run ('showModal' sets 'display' from 'none' to 'block').
-    requestAnimationFrame(() => this.container.classList.add('open'));
+    // can run ('showModal' sets 'display' from 'none' to 'block'). If reduced
+    // motion is enabled, the modal appears at once.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.container.classList.add('open');
+    } else {
+      requestAnimationFrame(() => this.container.classList.add('open'));
+    }
   }
 
   /**
